@@ -3,6 +3,7 @@
 public struct ProxyEvent
 {
     public ink.anim.Proxy proxy;
+    public ink.WidgetReference widgetRef;
 }
 public class Proxy
 {
@@ -18,7 +19,10 @@ public class Proxy
     {
         var FunctionItself = re.ScriptCallbacks.Create((ink.anim.Proxy _) =>
         {
-            func.Invoke(new ProxyEvent { proxy = _ });
+            var ret = new ProxyEvent();
+            ret.proxy = _;
+            ret.widgetRef = new ink.WidgetReference() { widget = _.GetTargets().First() };
+            func.Invoke(ret);
         }, owner: ExternalProxy, once: true);
         ExternalProxy.RegisterToCallback(type, FunctionItself.Instance, FunctionItself.Function);
     }

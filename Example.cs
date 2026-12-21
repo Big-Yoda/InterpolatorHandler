@@ -48,10 +48,10 @@
         //  Example (Playing 1 or 2 Interpolations at the same time.):
         //      <Player>.Play(ScaleAnim)
         //      <Player>.Play(ScaleAnim, TransAnim)
-        // after that use either a ink.Interpolation.Animation array or List.
+        // after that use either a ink.Interpolation.Interpolations array or List.
         //  Example (Playing 3 Interpolations at the same time.):
-        //      <Player>.Play(new ink.Interpolation.Animation[] {ScaleAnim, TransAnim, RotationAnim});
-        //      <Player>.Play(new List<ink.Interpolation.Animation>() {ScaleAnim, TransAnim, RotationAnim});
+        //      <Player>.Play(new ink.Interpolation.Interpolations[] {ScaleAnim, TransAnim, RotationAnim});
+        //      <Player>.Play(new List<ink.Interpolation.Interpolations>() {ScaleAnim, TransAnim, RotationAnim});
         // <Player>.Play() still return a singular Proxy for no matter how many interpolations are ran at the same time.
         // The callbacks will behave the same as Internal callbacks.
 
@@ -61,6 +61,17 @@
         //      <Player>.SetAnimationOptions(new ink.anim.PlaybackOptions() { loopType = ink.anim.LoopType.PingPong, loopCounter = 3 });
         // <Player>.ClearAnimationOptions() will clear all animation options for the player instance.
 
+        // <Proxy>.On() requires 2 parameters, first one is the event type (ink.anim.EventType), the second is the callback itself.
+        // The callback only pass 1 argument which is ink.Interpolation.ProxyEvent, this currently includes 2 parameters,
+        // .proxy is the default ink.anim.Proxy handler.
+        // .widgetRef is a ink.WidgetReference to the widget playing the interpolation. In order to get the actual Widget, see example
+        //  Example (This will hide the Widget after the interpolation is finished):
+        //      <Player>.Play(<Interpolation>).On(ink.anim.EventType.OnFinish, (ink.Interpolation.ProxyEvent proxy) =>
+        //      {
+        //          var Widget = proxy.widgetRef.widget.Upgrade();
+        //          Widget.SetVisible(false);
+        //      });
+
 
 
         // Play Interpolation with Handler & use a singular callback
@@ -69,7 +80,6 @@
         WidgetPlayer2.Play(ScaleAnim2).On(ink.anim.EventType.OnFinish, (ink.Interpolation.ProxyEvent proxy) =>
         {
             // Executes once when OnFinish is called.
-            // ink.Interpolation.ProxyEvent currently includes: .proxy which is the internal default ink.anim.Proxy handler for the event.
             Console.WriteLine("Event Finished");
         });
 
@@ -80,13 +90,11 @@
         Proxy3.On(ink.anim.EventType.OnStart, (ink.Interpolation.ProxyEvent proxy) =>
         {
             // Executes once when OnStart is called.
-            // ink.Interpolation.ProxyEvent currently includes: .proxy which is the internal default ink.anim.Proxy handler for the event.
             Console.WriteLine("Event Started");
         });
         Proxy3.On(ink.anim.EventType.OnFinish, (ink.Interpolation.ProxyEvent proxy) =>
         {
             // Executes once when OnFinish is called.
-            // ink.Interpolation.ProxyEvent currently includes: .proxy which is the internal default ink.anim.Proxy handler for the event.
             Console.WriteLine("Event Finished");
         });
 
@@ -111,7 +119,6 @@
         Proxy.On(ink.anim.EventType.OnFinish, (ink.Interpolation.ProxyEvent proxy) =>
         {
             // Executes once when OnFinish is called.
-            // ink.Interpolation.ProxyEvent currently includes: .proxy which is the internal (default) ink.anim.Proxy handler for the event.
             Console.WriteLine("Event Finished");
         });
 
